@@ -8,7 +8,7 @@ import (
 	"calendar/internal/syncworker"
 )
 
-func TestCanceledCalendarSyncStopsBeforeRetryAndShutdown(t *testing.T) {
+func TestStopSignalPreventsRetryResultAndActiveLeak(t *testing.T) {
 	retryStart := make(chan struct{})
 	schedulerEntered := make(chan struct{}, 1)
 	schedulerGate := make(chan struct{})

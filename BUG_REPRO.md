@@ -5,7 +5,7 @@
 # 如何触发
 
 ```bash
-go test ./internal/syncdispatcher -run '^TestCanceledCalendarSyncStopsBeforeRetryAndShutdown$' -count=1
+go test ./internal/syncdispatcher -run '^TestStopSignalPreventsRetryResultAndActiveLeak$' -count=1
 ```
 
 # 错误信息
