@@ -13,8 +13,8 @@ type Runtime struct {
 }
 
 func Build(provider providerloader.Provider) (*Runtime, error) {
-	if provider == nil {
+	if !providerloader.Usable(provider) {
 		return nil, errors.New("calendar provider is required")
 	}
-	return &Runtime{Provider: provider}, nil
+	return &Runtime{Provider: provider, State: syncstate.New()}, nil
 }

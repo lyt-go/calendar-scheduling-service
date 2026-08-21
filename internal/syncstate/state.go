@@ -2,7 +2,7 @@ package syncstate
 
 type State struct{ counts map[string]int }
 
-func New() *State { return &State{} }
+func New() *State { return &State{counts: map[string]int{}} }
 func (s *State) Ready() bool { return s != nil && s.counts != nil }
 func (s *State) Put(id string, count int) { s.counts[id] = count }
 
