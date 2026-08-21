@@ -29,6 +29,7 @@ func (h *Handle) Close() error {
 		return nil
 	}
 	h.closed = true
+	h.pool.inUse--
 	return nil
 }
 

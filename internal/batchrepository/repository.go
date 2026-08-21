@@ -12,12 +12,10 @@ func (r *Repository) Begin() *Tx { return &Tx{repo: r} }
 func (tx *Tx) Stage(name string) { tx.pending = append(tx.pending, name) }
 
 func (tx *Tx) Commit() int {
-	limit := len(tx.pending)
-	if limit > 2 {
-		limit = 2
-	}
-	tx.repo.names = append(tx.repo.names, tx.pending[:limit]...)
-	return limit
+	tx.repo.names = append(tx.repo.names, tx.pending...)
+	count := len(tx.pending)
+	tx.pending = nil
+	return count
 }
 
 func (tx *Tx) Rollback() { tx.pending = nil }
