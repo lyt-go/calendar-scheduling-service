@@ -5,7 +5,7 @@
 # 如何触发
 
 ```bash
-go test ./internal/dispatch -run '^TestCanceledSyncDoesNotLeakAcrossRequests$' -count=1
+go test ./internal/dispatch -run '^TestAbortThenFreshRequestKeepsSeparateLifetimes$' -count=1
 ```
 
 # 错误信息

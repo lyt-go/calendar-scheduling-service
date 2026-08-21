@@ -8,7 +8,7 @@ import (
 	"calendar/internal/gateway"
 )
 
-func TestCanceledSyncDoesNotLeakAcrossRequests(t *testing.T) {
+func TestAbortThenFreshRequestKeepsSeparateLifetimes(t *testing.T) {
 	started := make(chan string, 1)
 	retry := make(chan struct{})
 	committed := make(chan string, 2)
