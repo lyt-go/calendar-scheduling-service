@@ -8,9 +8,17 @@ type Scheduler struct {
 	scheduled int
 }
 
-func (s *Scheduler) Next(_ context.Context) error {
+func (s *Scheduler) Next(ctx context.Context) error {
+	// 始终通知已进入调度，便于调用方做同步；但取消后不再推进任何调度。
 	s.Entered <- struct{}{}
-	<-s.Gate
+	select {
+	case <-s.Gate:
+	case <-ctx.Done():
+	}
+	// ctx 已取消则不计数、不产出，等价于丢弃本次重试。
+	if err := ctx.Err(); err != nil {
+		return err
+	}
 	s.scheduled++
 	return nil
 }
